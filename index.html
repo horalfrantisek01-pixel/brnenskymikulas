@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rodinný Mikuláš Brno | Tradiční návštěvy už 6. rokem</title>
+    <style>
+        :root {
+            --primary: #b91c1c;      /* Mikulášská červená */
+            --primary-dark: #7f1d1d;
+            --gold: #eab308;         /* Andělská zlatá */
+            --dark: #1e293b;         /* Tmavě modrá/břidlicová */
+            --light: #f8fafc;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Navigace */
+        header {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        /* Úvodní sekce (Hero) */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background-color: #1e293b;
+            color: var(--white);
+            text-align: center;
+            padding: 6rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 560px;
+        }
+
+        /* Přirozené proporce obrázku zarovnané k hornímu okraji (ubere se jen spodní část)[cite: 5] */
+        .hero-bg-img {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform-origin: center center;
+            opacity: 0.45;
+            z-index: 0;
+            pointer-events: none;
+            object-fit: cover;
+            object-position: left center; /* Protože je obrázek otočený o -90°, 'left' je po otočení horní okraj[cite: 5] */
+        }
+
+        /* Jemný tmavý závoj pro dobrou čitelnost textu */
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(15, 23, 42, 0.55), rgba(127, 29, 29, 0.68));
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.7rem;
+            margin-bottom: 0.4rem;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.85);
+        }
+
+        .hero-location {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.85);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 720px;
+            margin: 0 auto 2.2rem;
+            color: #f8fafc;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.9);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--dark);
+            padding: 0.9rem 2.2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        .btn:hover {
+            background-color: #facc15;
+            transform: translateY(-2px);
+        }
+
+        /* Obecné sekce */
+        section {
+            padding: 4.5rem 5%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-dark);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Kdo jsme (Karty) */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border-top: 5px solid var(--primary);
+        }
+
+        .card.angel { border-top-color: var(--gold); }
+        .card.devil { border-top-color: var(--dark); }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+        }
+
+        /* Fotogalerie a ohlas */
+        .showcase {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .showcase img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-fallback {
+            display: none;
+            background: #f1f5f9;
+            border: 2px dashed #94a3b8;
+            border-radius: 12px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            color: #475569;
+        }
+
+        .quote-box {
+            background: #fefce8;
+            border-left: 5px solid var(--gold);
+            padding: 1.8rem;
+            border-radius: 0 12px 12px 0;
+            position: relative;
+        }
+
+        .quote-box p {
+            font-style: italic;
+            color: #334155;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+        }
+
+        .quote-author {
+            font-weight: bold;
+            color: var(--primary-dark);
+            font-size: 0.95rem;
+        }
+
+        /* Jak to probíhá (3 kroky) */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+            text-align: center;
+        }
+
+        .step {
+            background: var(--white);
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 44px;
+            height: 44px;
+            line-height: 44px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Příspěvek za návštěvu */
+        .info-box {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            text-align: center;
+            border-top: 5px solid var(--gold);
+        }
+
+        .price-tag {
+            font-size: 2.6rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 0.3rem 0 0.8rem;
+        }
+
+        /* Kontakt */
+        .contact-card {
+            background: var(--dark);
+            color: var(--white);
+            padding: 3rem 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .contact-card h2 {
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 1.8rem;
+        }
+
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem 1.8rem;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--white);
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .contact-item:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Patička */
+        footer {
+            background: var(--dark);
+            color: #94a3b8;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin-top: 3rem;
+            border-top: 1px solid #334155;
+        }
+
+        footer strong {
+            color: var(--white);
+        }
+
+        @media (max-width: 768px) {
+            .hero { min-height: 460px; padding: 4rem 1.2rem; }
+            .hero h1 { font-size: 1.9rem; }
+            .hero-location { font-size: 1.4rem; }
+            .hero p { font-size: 1.1rem; }
+            .showcase { grid-template-columns: 1fr; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🎅 Rodinný Mikuláš • Brno</div>
+        <nav>
+            <a href="#o-nas">O nás</a>
+            <a href="#fotka-a-ohlas">Naše parta</a>
+            <a href="#jak-to-probiha">Jak to probíhá</a>
+            <a href="#prispevek">Příspěvek za návštěvu</a>
+            <a href="#kontakt">Kontakt</a>
+        </nav>
+    </header>
+
+    <div class="hero" id="heroBanner">
+        <img src="1000012472.jpg" alt="Kresba Mikuláše, čerta a anděla" class="hero-bg-img" id="heroImg">
+        <div class="hero-content">
+            <h1>Kouzelná mikulášská návštěva až k vám domů</h1>
+            <div class="hero-location">Brno a blízké okolí</div>
+            <p>Jsme rodinná parta v poctivých, tradičních kostýmech. Letos budeme brázdit ulice Brna již šestým rokem ve složení Mikuláš, tři andělé a dva čerti. Přineseme dětem radost a nezapomenutelný zážitek – s citem a bez zbytečného strašení – a&nbsp;rádi přijdeme i k vám!</p>
+            <a href="#kontakt" class="btn">Domluvit si návštěvu</a>
+        </div>
+    </div>
+
+    <section id="o-nas">
+        <h2>Kdo k vám zavítá?</h2>
+        <p class="subtitle">Tradici držíme společně jako rodina v Brně už 6. rokem</p>
+        
+        <div class="cards">
+            <div class="card">
+                <div class="card-icon">🎅</div>
+                <h3>Mikuláš</h3>
+                <p>Moudrý a laskavý stařeček v tradičním kostýmu s berlou. Děti vyslechne, pochválí i povzbudí do dalšího roku.</p>
+            </div>
+            <div class="card angel">
+                <div class="card-icon">👼</div>
+                <h3>Tři andělé</h3>
+                <p>Chodí s námi i naši malí andílci s košíčky. Rozdávají úsměvy, pomáhají s básničkami a dohlíží na klidnou atmosféru.</p>
+            </div>
+            <div class="card devil">
+                <div class="card-icon">👹</div>
+                <h3>Dva čerti</h3>
+                <p>Chrastí řetězem, ale mají dobré srdce. Žádné strašidelné kupované masky – míru strašení vždy přizpůsobíme věku dětí a přání rodičů.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="fotka-a-ohlas">
+        <h2>Naše družina v akci</h2>
+        <p class="subtitle">Poctivé české masky a autentický zážitek pro malé i velké</p>
+
+        <div class="showcase">
+            <div>
+                <img src="IMG-20261128-WA0002 (1).jpg" 
+                     alt="Naše rodinná mikulášská družina v centru Brna"
+                     onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='block';">
+                
+                <div id="photoFallback" class="photo-fallback">
+                    <strong>📸 Zde se zobrazí vaše fotka družiny</strong><br><br>
+                    Aby fotka v prohlížeči fungovala, ulož soubor <code>IMG-20261128-WA0002 (1).jpg</code> do stejné složky, kde máš uložený tento HTML soubor.
+                </div>
+            </div>
+            <div class="quote-box">
+                <p>„Chtěla jsem potkat nějakého Mikuláše a ukázat tuhle českou tradici našim studentům... Byla jsem úplně u vytržení, jak nádherné masky jste měli. Byli jste úplně ztělesněním české tradice Mikuláše. Už dlouho jsem takovéto masky neviděla – občas mají lidi masky z obchodu nebo krampuse, ale to není vůbec ono. Moc děkujeme za tak autentický zážitek.“</p>
+                <div class="quote-author">— Ohlas ze setkání se studenty v centru Brna</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="jak-to-probiha">
+        <h2>Jak návštěva probíhá?</h2>
+        <p class="subtitle">Vše je jednoduché a přizpůsobené vašim přáním</p>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Domluva po telefonu</h3>
+                <p>Zavoláte nebo napíšete SMS a domluvíme si přibližný čas návštěvy a podrobnosti o dětech.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Předání balíčků</h3>
+                <p>Těsně před zazvoněním nám přede dveřmi nenápadně předáte připravené balíčky se jmény.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Návštěva u vás</h3>
+                <p>Přečteme z knihy hříchů, poslechneme si básničku nebo písničku a předáme nadílku.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="prispevek">
+        <h2>Příspěvek za návštěvu</h2>
+        <p class="subtitle">Chodíme pro radost dětí a udržení krásné české tradice</p>
+
+        <div class="info-box">
+            <div class="price-tag">200 Kč</div>
+            <p style="font-size: 1.15rem; color: #334155;">
+                A pokud se vám budeme hodně líbit, můžete přispět i víc.
+            </p>
+        </div>
+    </section>
+
+    <section id="kontakt">
+        <div class="contact-card">
+            <h2>Kontakt</h2>
+            <p>Chodíme <strong>5. prosince</strong> v odpoledních a večerních hodinách po celém <strong>Brně a blízkém okolí</strong>.<br>Zavolejte nebo napište a domluvíme se na čase i na tom, za co děti pochválit.</p>
+            <div class="contact-links">
+                <a href="tel:+420778862956" class="contact-item">📞 +420 778 862 956</a>
+                <a href="mailto:brnenskymikulas@post.cz" class="contact-item">✉️ brnenskymikulas@post.cz</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>Rodinný Mikuláš • Brno a blízké okolí</strong> • Tradiční návštěvy už 6. rokem</p>
+    </footer>
+
+    <script>
+        function fitHeroImage() {
+            const banner = document.getElementById('heroBanner');
+            const img = document.getElementById('heroImg');
+            if (!banner || !img) return;
+
+            const bw = banner.offsetWidth;
+            const bh = banner.offsetHeight;
+
+            // Zachová přirozený poměr stran obrázku bez jakéhokoliv roztahování (deformace)
+            const natW = img.naturalWidth || 1344;
+            const natH = img.naturalHeight || 2016;
+            const ratio = natW / natH;
+
+            // Po otočení o 90° se šířka obrázku stane jeho výškou a naopak
+            let rotW = bw;
+            let rotH = rotW * ratio;
+
+            if (rotH < bh) {
+                rotH = bh;
+                rotW = rotH / ratio;
+            }
+
+            img.style.width = rotH + 'px';
+            img.style.height = rotW + 'px';
+            // Zarovnání na horní okraj banneru, takže se ořízne pouze spodní část u nohou
+            img.style.top = (rotH / 2) + 'px';
+            img.style.transform = 'translate(-50%, -50%) rotate(-90deg)';
+        }
+
+        const heroImgEl = document.getElementById('heroImg');
+        if (heroImgEl) {
+            heroImgEl.addEventListener('load', fitHeroImage);
+        }
+        window.addEventListener('load', fitHeroImage);
+        window.addEventListener('resize', fitHeroImage);
+        fitHeroImage();
+    </script>
+
+</body>
+</html>
